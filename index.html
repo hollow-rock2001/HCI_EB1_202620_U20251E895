@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Conecta — Solución UX/UI (Parte II)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVEGACIÓN ENTRE LAS TRES INTERFACES -->
+  <nav class="segment-switcher" aria-label="Navegación entre interfaces de Marketplace Conecta">
+    <div class="switcher-inner">
+      <div class="switcher-brand">
+        <span>MARKETPLACE CONECTA</span>
+        <span class="palette-dots" title="Regla 60-30-10 aplicada">
+          <span class="dot dot-60"></span>60%
+          <span class="dot dot-30"></span>30%
+          <span class="dot dot-10"></span>10%
+        </span>
+      </div>
+      <div class="switcher-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-p1" role="tab" aria-selected="true" data-target="screen-p1">1. Profesionales</button>
+        <button class="tab-btn" id="tab-p2" role="tab" aria-selected="false" data-target="screen-p2">2. Adultos mayores</button>
+        <button class="tab-btn" id="tab-p3" role="tab" aria-selected="false" data-target="screen-p3">3. Emprendedores</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app-container">
+
+    <!-- ===================================================== -->
+    <!-- PANTALLA 1: PROFESIONALES CON POCO TIEMPO             -->
+    <!-- ===================================================== -->
+    <section id="screen-p1" class="screen active" aria-labelledby="p1-title">
+      <div class="screen-frame">
+        <header class="screen-header">
+          <h1 id="p1-title">MARKETPLACE CONECTA</h1>
+          <div class="header-actions">
+            <button class="btn-header" id="p1-addr-btn" type="button">Entrega: Oficina - San Isidro</button>
+            <button class="btn-header" id="p1-cart-btn" type="button">Carrito: S/ 215</button>
+          </div>
+        </header>
+
+        <div class="sub-nav">
+          <div class="sub-nav-links">
+            <button class="nav-pill active" type="button" data-p1-scroll="p1-search-box">Inicio</button>
+            <button class="nav-pill" type="button" data-p1-scroll="p1-results-box">Explorar</button>
+            <button class="nav-pill" type="button" data-p1-scroll="p1-ai-box">Comparar IA</button>
+            <button class="nav-pill" type="button" data-p1-scroll="p1-status-box">Estado de pago</button>
+          </div>
+          <span class="section-sub">Segmento 1: Profesionales con poco tiempo</span>
+        </div>
+
+        <div class="screen-body">
+          <!-- Búsqueda y filtros rápidos -->
+          <div class="card" id="p1-search-box">
+            <h2 class="section-title">Compra rápida y sin sorpresas</h2>
+            <p class="section-sub">Encuentra productos con costo total transparente desde el primer vistazo.</p>
+            <div class="search-bar" style="margin-top:12px;">
+              <input type="text" id="p1-search-input" placeholder="Buscar producto (ej. Audífonos, Mouse, Cargador)..." aria-label="Buscar producto" />
+              <button class="btn" id="p1-photo-btn" type="button">Buscar por foto (IA)</button>
+              <button class="btn btn-cta" id="p1-search-btn" type="button">Buscar</button>
+            </div>
+            <div class="chips" role="group" aria-label="Filtros rápidos">
+              <button class="chip active" type="button" data-filter="tomorrow">Llega mañana</button>
+              <button class="chip active" type="button" data-filter="verified">Vendedor verificado</button>
+              <button class="chip" type="button" data-filter="freeShip">Envío gratis</button>
+              <button class="chip" type="button" data-filter="warranty">Garantía 12 meses</button>
+            </div>
+            <div id="p1-search-feedback" class="feedback-banner feedback-info"></div>
+          </div>
+
+          <!-- Resultados con costo total -->
+          <div class="card" id="p1-results-box">
+            <h2 class="section-title">Resultados con costo total</h2>
+            <p class="section-sub">Precio de producto + envío incluidos antes de pagar.</p>
+            <div id="p1-products" class="product-grid" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Asistente IA - Comparador -->
+          <div class="card-ai" id="p1-ai-box">
+            <span class="ai-badge">ASISTENTE IA — COMPARADOR MULTIMODAL</span>
+            <div id="p1-ai-active-content">
+              <h2 class="section-title" style="font-size:1.05rem;">Recomendación transparente</h2>
+              <p id="p1-ai-reason" class="section-sub">Sugerido por <strong>menor costo total y entrega mañana</strong> entre opciones verificadas.</p>
+
+              <div class="btn-row">
+                <button class="btn btn-cta" id="p1-toggle-table-btn" type="button">Ver comparativa</button>
+                <button class="btn" id="p1-edit-criteria-btn" type="button">Editar criterios</button>
+              </div>
+
+              <div id="p1-criteria-panel" class="hidden" style="margin-top:12px; padding:12px; background:var(--bg-dominant); border-radius:8px; border:1px solid var(--border);">
+                <label for="p1-criteria-select" style="font-weight:700; font-size:0.88rem; display:block; margin-bottom:6px;">Prioridad del comparador IA:</label>
+                <select id="p1-criteria-select">
+                  <option value="total">Menor costo total (producto + envío)</option>
+                  <option value="delivery">Entrega más rápida (llega mañana)</option>
+                  <option value="warranty">Mayor garantía oficial</option>
+                </select>
+              </div>
+
+              <div id="p1-compare-table-wrap" class="table-wrap hidden">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Producto + Envío</th>
+                      <th>Costo Total</th>
+                      <th>Entrega</th>
+                      <th>Garantía</th>
+                    </tr>
+                  </thead>
+                  <tbody id="p1-compare-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="ai-footer-controls">
+                <button class="btn btn-ghost" id="p1-reset-catalog-btn" type="button">Ver catálogo completo</button>
+                <button class="btn btn-ghost" id="p1-disable-ai-btn" type="button">Desactivar IA</button>
+                <span><strong>Tú decides:</strong> la IA nunca compra ni modifica tu carrito sin permiso.</span>
+              </div>
+            </div>
+
+            <div id="p1-ai-disabled-content" class="hidden">
+              <p class="section-sub">El Comparador IA está desactivado. Navegas el catálogo manualmente.</p>
+              <div class="btn-row">
+                <button class="btn" id="p1-enable-ai-btn" type="button">Reactivar Asistente IA</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado de pago y pedido -->
+          <div class="card" id="p1-status-box">
+            <h2 class="section-title">Estado de pago y pedido</h2>
+            <p id="p1-payment-status" class="section-sub">Pago protegido: confirmación inmediata y bloqueo antiduplicado activo.</p>
+            <p id="p1-saved-address" style="font-size:0.88rem; color:var(--secondary); font-weight:600; margin-top:6px;">Dirección guardada: Oficina - San Isidro (Lima)</p>
+            <div id="p1-payment-feedback" class="feedback-banner feedback-success"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PANTALLA 2: ADULTOS MAYORES / POCA EXPERIENCIA        -->
+    <!-- ===================================================== -->
+    <section id="screen-p2" class="screen" aria-labelledby="p2-title">
+      <div class="screen-frame" id="p2-scalable-area">
+        <header class="screen-header">
+          <h1 id="p2-title">MARKETPLACE CONECTA</h1>
+          <div class="header-actions">
+            <button class="btn-header" id="p2-font-dec" type="button" aria-label="Reducir tamaño de texto">A-</button>
+            <button class="btn-header" id="p2-font-inc" type="button" aria-label="Aumentar tamaño de texto">A+</button>
+            <button class="btn-header" id="p2-help-btn" type="button">Necesito ayuda</button>
+          </div>
+        </header>
+
+        <div class="sub-nav">
+          <div class="sub-nav-links">
+            <button class="nav-pill active" type="button" data-p2-step="1">1. Producto</button>
+            <button class="nav-pill" type="button" data-p2-step="2">2. Dirección</button>
+            <button class="nav-pill" type="button" data-p2-step="3">3. Pagar</button>
+            <button class="nav-pill" type="button" id="p2-goto-return">Devoluciones</button>
+          </div>
+          <span class="section-sub">Segmento 2: Lectura clara y paso a paso</span>
+        </div>
+
+        <div class="screen-body">
+          <div id="p2-help-banner" class="feedback-banner feedback-info">
+            Guía rápida: Puedes avanzar a tu ritmo sin límite de tiempo. Usa el botón naranja para dictar tu dirección o escríbela con teclado. Ningún pago se realiza sin tu confirmación final.
+          </div>
+
+          <!-- Progreso lineal -->
+          <div class="card">
+            <h2 class="section-title">Compra paso a paso</h2>
+            <p id="p2-step-label" class="section-sub" style="margin-bottom:10px;">Paso 2 de 3: Dirección de entrega</p>
+            <div class="stepper" role="list">
+              <button type="button" class="step-pill done" id="p2-pill-1" data-p2-step="1">1. Tu producto</button>
+              <button type="button" class="step-pill active" id="p2-pill-2" data-p2-step="2">2. Dirección</button>
+              <button type="button" class="step-pill" id="p2-pill-3" data-p2-step="3">3. Confirmar y pagar</button>
+            </div>
+          </div>
+
+          <!-- Asistente IA Voz y Texto -->
+          <div class="card-ai" id="p2-ai-box">
+            <span class="ai-badge">ASISTENTE IA — VOZ Y TEXTO GUIADO</span>
+            <div id="p2-ai-active">
+              <h2 class="section-title" style="font-size:1.05rem;">Di tu dirección en voz alta o escríbela con calma</h2>
+              <div class="btn-row">
+                <button class="btn btn-cta" id="p2-voice-btn" type="button">Hablar ahora (Voz)</button>
+                <button class="btn" id="p2-keyboard-btn" type="button">Usar solo teclado</button>
+              </div>
+              <div class="transcript-box" id="p2-transcript-box">
+                <strong>Entendí:</strong> <span id="p2-transcript-text">"Av. Javier Prado 1234, San Isidro"</span>
+              </div>
+              <div class="ai-footer-controls">
+                <button class="btn btn-secondary" id="p2-confirm-voice-btn" type="button" style="min-height:36px; padding:6px 12px;">Confirmar texto</button>
+                <button class="btn btn-ghost" id="p2-fix-voice-btn" type="button">Corregir manualmente</button>
+                <button class="btn btn-ghost" id="p2-disable-ai-btn" type="button">Desactivar IA</button>
+              </div>
+            </div>
+            <div id="p2-ai-disabled" class="hidden">
+              <p class="section-sub">Asistente por voz desactivado. Puedes completar los pasos solo con teclado.</p>
+              <div class="btn-row">
+                <button class="btn" id="p2-enable-ai-btn" type="button">Reactivar Asistente por Voz</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenido dinámico de los 3 pasos -->
+          <div class="card" id="p2-step-1-card" style="display:none;">
+            <h2 class="section-title">Paso 1: Revisa tu producto</h2>
+            <p style="margin-top:8px;"><strong>Audífonos Bluetooth Pro</strong> — Vendedor verificado</p>
+            <p class="section-sub" style="margin-top:4px;">Precio: S/ 199 + Envío a domicilio: S/ 16 = <strong>Total: S/ 215</strong></p>
+            <p class="section-sub" style="margin-top:4px;">Entrega estimada: Mañana entre 9:00 a.m. y 1:00 p.m.</p>
+            <div class="btn-row">
+              <button class="btn btn-cta" type="button" data-p2-step="2">Continuar a Dirección →</button>
+            </div>
+          </div>
+
+          <div class="card" id="p2-step-2-card">
+            <h2 class="section-title">¿Dónde entregamos tu pedido?</h2>
+            <label for="p2-address-input" style="display:block; font-weight:700; margin:10px 0 6px;">Dirección de entrega (Ejemplo: Av. Lima 123, Miraflores):</label>
+            <input type="text" id="p2-address-input" value="Av. Javier Prado 1234, San Isidro" placeholder="Ej: Av. Lima 123, Miraflores" />
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="p2-save-addr" />
+              <span>Guardar esta dirección para futuras compras (opcional)</span>
+            </label>
+
+            <div class="privacy-box">
+              <strong>Privacidad segura:</strong> Tus datos personales y dirección solo se usan para entregar tu pedido y nunca se comparten sin tu autorización.
+            </div>
+
+            <div id="p2-step2-feedback" class="feedback-banner feedback-success"></div>
+
+            <div class="btn-row" style="justify-content:space-between;">
+              <button class="btn" type="button" data-p2-step="1">← Paso anterior</button>
+              <button class="btn btn-cta" id="p2-go-step3-btn" type="button">Revisar antes de pagar →</button>
+            </div>
+          </div>
+
+          <div class="card" id="p2-step-3-card" style="display:none;">
+            <h2 class="section-title">Paso 3: Revisa y confirma tu compra</h2>
+            <p style="margin-top:8px;"><strong>Producto:</strong> Audífonos Bluetooth Pro (Total: S/ 215 con envío)</p>
+            <p style="margin-top:4px;"><strong>Entrega en:</strong> <span id="p2-summary-address">Av. Javier Prado 1234, San Isidro</span></p>
+            <p class="section-sub" style="margin-top:6px;">Nada se cobra hasta que presiones el botón de confirmación final.</p>
+            <div id="p2-pay-feedback" class="feedback-banner feedback-success"></div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <button class="btn" type="button" data-p2-step="2">← Corregir dirección</button>
+              <button class="btn btn-cta" id="p2-final-pay-btn" type="button">Confirmar compra segura (S/ 215)</button>
+            </div>
+          </div>
+
+          <!-- Devolución fácil en 3 pasos -->
+          <div class="card" id="p2-return-box">
+            <h2 class="section-title">¿Recibiste un producto diferente?</h2>
+            <p class="section-sub">Gestiona tu devolución y recupera tu dinero en 3 pasos sencillos.</p>
+            <div class="btn-row">
+              <button class="btn" id="p2-open-return-btn" type="button">Iniciar devolución fácil (3 pasos)</button>
+            </div>
+            <div id="p2-return-flow" class="hidden" style="margin-top:14px; padding:14px; background:var(--bg-dominant); border-radius:8px; border:1px solid var(--border);">
+              <label for="p2-return-reason" style="font-weight:700; display:block; margin-bottom:6px;">Paso 1: ¿Cuál es el problema?</label>
+              <select id="p2-return-reason">
+                <option value="Producto diferente al solicitado">Recibí un producto diferente al que pedí</option>
+                <option value="Producto dañado">El producto llegó dañado</option>
+                <option value="Ya no lo necesito">Cambié de opinión</option>
+              </select>
+              <p class="section-sub" style="margin-top:8px;">Paso 2: Recojo gratuito en tu domicilio mañana. Paso 3: Reembolso completo a tu medio de pago.</p>
+              <div class="btn-row">
+                <button class="btn btn-cta" id="p2-confirm-return-btn" type="button">Confirmar solicitud de devolución</button>
+              </div>
+              <div id="p2-return-feedback" class="feedback-banner feedback-success"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PANTALLA 3: EMPRENDEDORES Y PEQUEÑOS COMERCIANTES     -->
+    <!-- ===================================================== -->
+    <section id="screen-p3" class="screen" aria-labelledby="p3-title">
+      <div class="screen-frame">
+        <header class="screen-header">
+          <h1 id="p3-title">MARKETPLACE CONECTA — VENDEDORES</h1>
+          <div class="header-actions">
+            <span class="badge" style="background:rgba(255,255,255,0.18); color:#FFFFFF; padding:6px 10px;">Comercio Verificado ★ 4.9</span>
+          </div>
+        </header>
+
+        <div class="sub-nav">
+          <div class="sub-nav-links">
+            <button class="nav-pill active" type="button" data-p3-scroll="p3-orders-box">Pedidos</button>
+            <button class="nav-pill" type="button" data-p3-scroll="p3-orders-box">Inventario</button>
+            <button class="nav-pill" type="button" data-p3-scroll="p3-ai-box">Mensajes IA</button>
+            <button class="nav-pill" type="button" data-p3-scroll="p3-onboarding-box">Guía para vender</button>
+          </div>
+          <span class="section-sub">Segmento 3: Emprendedores y pequeños comerciantes</span>
+        </div>
+
+        <div class="screen-body">
+          <!-- Guía inicial / Onboarding -->
+          <div class="card" id="p3-onboarding-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <h2 class="section-title">Panel de mi tienda (Comercio Verificado)</h2>
+                <p id="p3-guide-status" class="section-sub">Guía inicial: Requisitos y comisiones claras (2/3 completados)</p>
+              </div>
+              <button class="btn" id="p3-toggle-guide-btn" type="button">Ver pasos</button>
+            </div>
+            <div id="p3-guide-details" class="hidden" style="margin-top:12px; padding:12px; background:var(--bg-dominant); border-radius:8px; border:1px solid var(--border); font-size:0.9rem;">
+              <p><strong>1. Requisitos básicos (Completado):</strong> DNI o RUC validado y cuenta bancaria verificada.</p>
+              <p style="margin-top:6px;"><strong>2. Comisiones transparentes (Completado):</strong> 5 % por venta concretada, sin cobros mensuales ni ocultos.</p>
+              <p style="margin-top:6px;"><strong>3. Publica tu primer producto:</strong> <span id="p3-step3-status">Pendiente (usa el botón "+ Publicar nuevo producto" abajo).</span></p>
+            </div>
+          </div>
+
+          <!-- KPIs prioritarios -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-accent">
+              <div class="kpi-label">Por despachar</div>
+              <div class="kpi-value" id="p3-kpi-dispatch">3 hoy</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Stock bajo</div>
+              <div class="kpi-value" id="p3-kpi-stock">2 prod.</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Consultas</div>
+              <div class="kpi-value" id="p3-kpi-msg">1 pend.</div>
+            </div>
+          </div>
+
+          <!-- Pedidos recientes e inventario -->
+          <div class="card" id="p3-orders-box">
+            <h2 class="section-title">Pedidos recientes e inventario</h2>
+            <p class="section-sub">Confirma envíos a tiempo y evita vender productos sin stock disponible.</p>
+            <div id="p3-orders-list"></div>
+            <div id="p3-orders-feedback" class="feedback-banner feedback-success"></div>
+          </div>
+
+          <!-- Asistente IA Comercial -->
+          <div class="card-ai" id="p3-ai-box">
+            <span class="ai-badge">ASISTENTE IA COMERCIAL — SUPERVISIÓN HUMANA</span>
+            <div id="p3-ai-active">
+              <h2 class="section-title" style="font-size:1.05rem;">Alerta: Quedan 2 unidades de Audífonos Pro</h2>
+              <p class="section-sub">Borrador de respuesta sugerido para el cliente del Pedido #1042:</p>
+
+              <div id="p3-draft-view" class="transcript-box" style="margin-top:10px;">
+                "Hola, tu Pedido #1042 (Audífonos Pro) ya está empacado y será despachado hoy mismo. Recibirás tu código de seguimiento al instante."
+              </div>
+              <textarea id="p3-draft-edit" class="hidden" rows="3" style="margin-top:10px;">Hola, tu Pedido #1042 (Audífonos Pro) ya está empacado y será despachado hoy mismo. Recibirás tu código de seguimiento al instante.</textarea>
+
+              <div class="btn-row">
+                <button class="btn btn-cta" id="p3-approve-btn" type="button">Aprobar y enviar</button>
+                <button class="btn" id="p3-edit-btn" type="button">Editar</button>
+                <button class="btn" id="p3-reject-btn" type="button">Rechazar</button>
+              </div>
+              <div id="p3-ai-feedback" class="feedback-banner feedback-success"></div>
+
+              <div class="ai-footer-controls">
+                <span><strong>Nada se envía sin tu permiso.</strong></span>
+                <button class="btn btn-ghost" id="p3-disable-ai-btn" type="button">Desactivar IA</button>
+              </div>
+            </div>
+            <div id="p3-ai-disabled" class="hidden">
+              <p class="section-sub">Asistente Comercial IA desactivado. Gestionas tus mensajes e inventario manualmente.</p>
+              <div class="btn-row">
+                <button class="btn" id="p3-enable-ai-btn" type="button">Reactivar Asistente IA</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publicar nuevo producto y condiciones -->
+          <div class="card">
+            <div class="btn-row" style="margin-top:0; justify-content:space-between;">
+              <button class="btn btn-cta" id="p3-open-publish-btn" type="button">+ Publicar nuevo producto</button>
+              <button class="btn btn-ghost" id="p3-open-terms-btn" type="button">Ver condiciones y comisiones</button>
+            </div>
+
+            <div id="p3-terms-box" class="hidden privacy-box">
+              <strong>Condiciones comerciales transparentes:</strong> Comisión fija del 5 % solo cuando se concreta una venta. Pago a tu cuenta en 48 h tras confirmar entrega. Devoluciones protegidas con soporte al vendedor.
+            </div>
+
+            <form id="p3-publish-form" class="hidden" style="margin-top:14px; padding:14px; background:var(--bg-dominant); border-radius:8px; border:1px solid var(--border);">
+              <h3 style="font-size:0.98rem; color:var(--secondary); margin-bottom:10px;">Publicar nuevo producto</h3>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                <div>
+                  <label for="p3-prod-name" style="font-size:0.85rem; font-weight:700;">Nombre del producto</label>
+                  <input type="text" id="p3-prod-name" placeholder="Ej: Teclado Mecánico" required />
+                </div>
+                <div>
+                  <label for="p3-prod-price" style="font-size:0.85rem; font-weight:700;">Precio (S/)</label>
+                  <input type="number" id="p3-prod-price" min="1" placeholder="149" required />
+                </div>
+                <div>
+                  <label for="p3-prod-stock" style="font-size:0.85rem; font-weight:700;">Stock inicial (mín. 1)</label>
+                  <input type="number" id="p3-prod-stock" min="1" placeholder="10" required />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-cta" type="submit">Publicar producto</button>
+                <button class="btn btn-ghost" id="p3-cancel-publish-btn" type="button">Cancelar</button>
+              </div>
+              <div id="p3-publish-feedback" class="feedback-banner feedback-warn"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
